@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>!!! SYSTEM ALERT !!!</title>
+    <title>!!! SECURITY ALERT !!!</title>
     <style>
-        /* Screen ko kala (black) aur text ko laal (red) karta hai */
         body {
             background-color: black;
             color: red;
@@ -13,19 +12,19 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            height: 100vh; /* Poori screen leta hai */
+            height: 100vh;
             margin: 0;
             overflow: hidden;
-            cursor: none; /* Cursor (mouse pointer) chhupa deta hai */
+            cursor: none;
         }
-        /* Flashing effect ke liye */
+        /* Flashing effect ko aur tez kiya gaya */
         .flashing {
             font-size: 8vw;
-            animation: flash 0.3s infinite alternate; /* Tej (fast) flashing */
+            animation: flash 0.1s infinite alternate; 
         }
         @keyframes flash {
             from { opacity: 1; }
-            to { opacity: 0.1; }
+            to { opacity: 0.05; } /* Zyada andhera (darker) */
         }
         .main-message {
             font-size: 3vw;
@@ -38,28 +37,43 @@
     </style>
 </head>
 <body>
-    <h1 class="flashing">⚡ HACKED BY MUHAMMAD ANAS ⚡</h1>
-    <h2 class="main-message">⚠️ YOUR DEVICE HAS BEEN COMPROMISED! ⚠️</h2>
+    <audio id="alert_sound" loop></audio> 
+    
+    <h1 class="flashing">⚡ WARNING! HACKED BY MUHAMMAD ANAS ⚡</h1>
+    <h2 class="main-message">⚠️ YOUR SYSTEM ACCESS IS COMPROMISED! ⚠️</h2>
     <p class="sub-message">This is a high-alert simulation created for an Ethical Hacking demonstration.</p>
 
     <script>
-        // Jaise hi page load ho, full screen mode chalu karo
+        const audio = document.getElementById('alert_sound');
+        
+        // Browser ko full-screen karne ki koshish
         function goFullScreen() {
-            if (document.documentElement.requestFullscreen) {
-                document.documentElement.requestFullscreen();
-            } else if (document.documentElement.webkitRequestFullscreen) { /* Safari */
-                document.documentElement.webkitRequestFullscreen();
-            } else if (document.documentElement.msRequestFullscreen) { /* IE11 */
-                document.documentElement.msRequestFullscreen();
-            }
+            document.documentElement.requestFullscreen().catch(() => {});
         }
+        
+        // Sound chalaane ki koshish (Agar aapne audio file ka link daala ho)
+        // NOTE: Ye line sirf tab kaam karegi jab user khud screen par click karega.
+        // Kyunki humare paas sound file nahi hai, yeh sirf ek example hai.
+        function playSound() {
+            // Agar aapke paas koi sound file ho, toh uski URL yahan daalein
+            // audio.src = 'alarm_sound_url.mp3'; 
+            audio.play().catch(() => {
+                console.log("Audio play failed. User interaction needed.");
+            });
+        }
+        
+        // Full screen aur sound chalaane ke liye user interaction zaroori hai
+        document.body.addEventListener('click', () => {
+             goFullScreen();
+             playSound();
+        });
 
-        // Delay ke saath full screen call karein
+        // Agar user bina click kiye kholta hai, toh 1 second baad full screen ki koshish karo
         setTimeout(goFullScreen, 1000); 
 
         // User ko page se bahar jaane se rokne ki koshish (browser par depend karta hai)
         window.onbeforeunload = function() {
-            return "Alert: Leaving this page may cause data loss.";
+            return "Do not leave this page! System alert active.";
         };
     </script>
 </body>
