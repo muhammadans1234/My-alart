@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>!!! SYSTEM ALERT !!!</title>
+    <style>
+        /* Screen ko kala (black) aur text ko laal (red) karta hai */
+        body {
+            background-color: black;
+            color: red;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* Poori screen leta hai */
+            margin: 0;
+            overflow: hidden;
+            cursor: none; /* Cursor (mouse pointer) chhupa deta hai */
+        }
+        /* Flashing effect ke liye */
+        .flashing {
+            font-size: 8vw;
+            animation: flash 0.3s infinite alternate; /* Tej (fast) flashing */
+        }
+        @keyframes flash {
+            from { opacity: 1; }
+            to { opacity: 0.1; }
+        }
+        .main-message {
+            font-size: 3vw;
+            margin-top: 20px;
+        }
+        .sub-message {
+            color: lightgray;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="flashing">⚡ HACKED BY MUHAMMAD ANAS ⚡</h1>
+    <h2 class="main-message">⚠️ YOUR DEVICE HAS BEEN COMPROMISED! ⚠️</h2>
+    <p class="sub-message">This is a high-alert simulation created for an Ethical Hacking demonstration.</p>
+
+    <script>
+        // Jaise hi page load ho, full screen mode chalu karo
+        function goFullScreen() {
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen();
+            } else if (document.documentElement.webkitRequestFullscreen) { /* Safari */
+                document.documentElement.webkitRequestFullscreen();
+            } else if (document.documentElement.msRequestFullscreen) { /* IE11 */
+                document.documentElement.msRequestFullscreen();
+            }
+        }
+
+        // Delay ke saath full screen call karein
+        setTimeout(goFullScreen, 1000); 
+
+        // User ko page se bahar jaane se rokne ki koshish (browser par depend karta hai)
+        window.onbeforeunload = function() {
+            return "Alert: Leaving this page may cause data loss.";
+        };
+    </script>
+</body>
+</html>
